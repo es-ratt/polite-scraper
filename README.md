@@ -62,6 +62,31 @@ Re-running the command is safe — it reads from `cache/` for already-fetched pa
 
 I only scrape sites that explicitly permit it, like this sandbox, or where I've checked the terms and robots rules first. I prefer an official API when one exists. I never bypass logins, paywalls, or explicit blocks, and I only collect the data actually needed for the task — not everything available on a page.
 
+## Sample run report
+
+```json
+{
+  "started_at": "2026-08-09T18:32:10.000000+00:00",
+  "duration_seconds": 41.6,
+  "catalogue_pages_fetched": 3,
+  "book_urls_discovered": 60,
+  "valid_records": 60,
+  "invalid_records": 0,
+  "failed_pages": 0,
+  "cache_files_present": 63
+}
+```
+
+*(Run against a deliberately broken URL, `failed_pages` becomes `1` and `valid_records` stays at 60 — see `INJECT_FAKE_URL_FOR_TESTING` in `src/main.py`.)*
+
+## Testing
+
+7 unit tests cover price normalization, relative-to-absolute URL conversion, missing-description handling, duplicate URL removal, malformed-price error handling, and one-bad-page survival — all run against saved fixtures with no network access:
+
+```bash
+python3 tests/test_pipeline.py
+```
+
 ## Known limitation
 
 This project only handles static HTML — it does not use a headless browser, since all book data on this site is present in the raw server response (confirmed by inspecting the page source directly; no client-side rendering is required to see prices or titles).
